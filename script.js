@@ -28,6 +28,11 @@
   const nextPageBtn = document.getElementById("next-page-btn");
   const pageIndicator = document.getElementById("page-indicator");
 
+  const letterModal = document.getElementById("letter-modal");
+  const letterModalTitle = document.getElementById("letter-modal-title");
+  const letterModalBody = document.getElementById("letter-modal-body");
+  const letterModalClose = document.getElementById("letter-modal-close");
+
   const finaleStage = document.getElementById("finale-stage");
   const burstSparkles = document.getElementById("burst-sparkles");
   const finaleHeading = document.getElementById("finale-heading");
@@ -728,10 +733,18 @@
 
     const header = document.createElement("div");
     header.className = "writing-header";
-    header.innerHTML = `
-      <span>${escapeHtml(pageData.date || "")}</span>
-      <span></span>
-    `;
+    const dateSpan = document.createElement("span");
+    dateSpan.textContent = pageData.date || "";
+    const expandBtn = document.createElement("button");
+    expandBtn.type = "button";
+    expandBtn.className = "expand-read-btn";
+    expandBtn.innerHTML = "Full View &#x2922;";
+    expandBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openLetterModal(pageData.leftNote || pageData.caption || "For Pechi ❤️", text);
+    });
+    header.appendChild(dateSpan);
+    header.appendChild(expandBtn);
 
     const body = document.createElement("div");
     body.className = isLong ? "writing-body writing-body--long" : "writing-body";
@@ -742,14 +755,74 @@
       }
     });
 
-    const scrollCue = document.createElement("span");
+    // Explicit touch-drag scroll handler so mobile browsers scroll smoothly inside CSS 3D layers
+    let scrollTouchY = null;
+    let scrollTouchX = null;
+    let scrollStartTop = 0;
+    let isDraggingScroll = false;
+
+    body.addEventListener(
+      "touchstart",
+      (e) => {
+        if (body.scrollHeight <= body.clientHeight + 2) return;
+        const t = e.touches[0];
+        scrollTouchY = t.clientY;
+        scrollTouchX = t.clientX;
+        scrollStartTop = body.scrollTop;
+        isDraggingScroll = false;
+      },
+      { passive: true }
+    );
+
+    body.addEventListener(
+      "touchmove",
+      (e) => {
+        if (scrollTouchY === null) return;
+        if (body.scrollHeight <= body.clientHeight + 2) return;
+        const t = e.touches[0];
+        const dy = scrollTouchY - t.clientY;
+        const dx = Math.abs(t.clientX - scrollTouchX);
+        if (isDraggingScroll || (Math.abs(dy) > 4 && Math.abs(dy) >= dx)) {
+          isDraggingScroll = true;
+          e.preventDefault();
+          e.stopPropagation();
+          body.scrollTop = scrollStartTop + dy;
+        }
+      },
+      { passive: false }
+    );
+
+    body.addEventListener(
+      "touchend",
+      () => {
+        scrollTouchY = null;
+        scrollTouchX = null;
+        isDraggingScroll = false;
+      },
+      { passive: true }
+    );
+
+    const scrollCue = document.createElement("button");
+    scrollCue.type = "button";
     scrollCue.className = "scroll-cue";
     scrollCue.innerHTML = "Scroll &darr;";
 
-    body.addEventListener("scroll", () => {
+    const updateCueState = () => {
       const atBottom = body.scrollTop + body.clientHeight >= body.scrollHeight - 8;
-      scrollCue.style.opacity = atBottom ? "0" : "1";
+      scrollCue.innerHTML = atBottom ? "Top &uarr;" : "Scroll &darr;";
+    };
+
+    scrollCue.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const atBottom = body.scrollTop + body.clientHeight >= body.scrollHeight - 8;
+      if (atBottom) {
+        body.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        body.scrollBy({ top: 150, behavior: "smooth" });
+      }
     });
+
+    body.addEventListener("scroll", updateCueState);
 
     const pageNum = document.createElement("span");
     pageNum.className = "page-number";
@@ -762,6 +835,29 @@
     div.appendChild(pageNum);
     return div;
   }
+
+  function openLetterModal(title, text) {
+    letterModalTitle.textContent = title || "For Pechi ❤️";
+    letterModalBody.textContent = text || "";
+    letterModalBody.scrollTop = 0;
+    letterModal.classList.add("active");
+  }
+
+  function closeLetterModal() {
+    letterModal.classList.remove("active");
+  }
+
+  letterModalClose.addEventListener("click", closeLetterModal);
+  letterModal.addEventListener("click", (e) => {
+    if (e.target === letterModal) {
+      closeLetterModal();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && letterModal.classList.contains("active")) {
+      closeLetterModal();
+    }
+  });
 
   function createFullSpreadOverlay(pageData, index) {
     const overlay = document.createElement("div");
@@ -872,6 +968,9 @@
   }
 
   window.addEventListener("resize", updateScrollableFlags);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateScrollableFlags);
+  }
 
   function syncBookState(movingLeafIndex) {
     bookEl.classList.toggle("is-closed-front", currentStep === 0);
@@ -936,6 +1035,7 @@
 
   function goToStep(targetStep) {
     if (isTransitioningToFinale) return;
+    closeLetterModal();
     const clamped = Math.max(0, Math.min(totalLeaves, targetStep));
     if (clamped === currentStep) return;
 

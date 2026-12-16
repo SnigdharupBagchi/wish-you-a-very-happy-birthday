@@ -743,24 +743,132 @@ body {
   padding-top: 0;
 }
 
+.expand-read-btn {
+  display: none;
+  border: 1px solid rgba(140, 66, 82, 0.34);
+  background: rgba(140, 66, 82, 0.12);
+  color: #6b2938;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  padding: 2px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.writing-page.is-scrollable .expand-read-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .scroll-cue {
   display: none;
   position: absolute;
-  bottom: 8px;
-  left: 16px;
+  bottom: 7px;
+  left: 14px;
+  font-family: inherit;
   font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  color: rgba(120, 74, 68, 0.78);
-  pointer-events: none;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #6b2938;
+  background: rgba(140, 66, 82, 0.12);
+  border: 1px solid rgba(140, 66, 82, 0.28);
+  border-radius: 999px;
+  padding: 2px 9px;
+  cursor: pointer;
+  z-index: 5;
 }
 
 .writing-page.is-scrollable .writing-body {
-  -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 94%, transparent 100%);
 }
 
 .writing-page.is-scrollable .scroll-cue {
   display: inline-block;
+}
+
+/* Full-Screen Comfortable Letter Reader Modal */
+.letter-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(16, 6, 12, 0.84);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.letter-modal.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.letter-modal-card {
+  width: min(94vw, 540px);
+  max-height: 84vh;
+  background: var(--cream);
+  color: #24100d;
+  border-radius: 18px;
+  padding: 20px 22px 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 215, 120, 0.45);
+  display: flex;
+  flex-direction: column;
+}
+
+.letter-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(140, 82, 74, 0.22);
+}
+
+.letter-modal-title {
+  font-family: "Dancing Script", cursive;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #7b2439;
+}
+
+.letter-modal-close {
+  border: 1px solid rgba(123, 36, 57, 0.3);
+  background: rgba(123, 36, 57, 0.1);
+  color: #6b1d30;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.letter-modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.7;
+  color: #24100d;
+  white-space: pre-wrap;
+  user-select: text;
+  padding-right: 4px;
 }
 
 /* Blank / Decorative Left Stationery Page */
@@ -1180,9 +1288,9 @@ body {
     background-image: repeating-linear-gradient(
       to bottom,
       transparent 0px,
-      transparent 21px,
-      rgba(164, 126, 98, 0.11) 21px,
-      rgba(164, 126, 98, 0.11) 22px
+      transparent 22px,
+      rgba(164, 126, 98, 0.1) 22px,
+      rgba(164, 126, 98, 0.1) 23px
     );
     background-position: 0 12px;
   }
@@ -1190,8 +1298,9 @@ body {
   .writing-body--long {
     font-family: "Cormorant Garamond", Georgia, serif;
     font-weight: 600;
-    font-size: 0.96rem;
-    line-height: 22px;
+    font-size: 1rem;
+    line-height: 23px;
+    color: #24100d;
   }
 
   .book-controls {
