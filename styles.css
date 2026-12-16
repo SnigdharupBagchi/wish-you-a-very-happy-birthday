@@ -1,0 +1,1158 @@
+:root {
+  --bg-deep: #1b0c18;
+  --bg-mid: #321325;
+  --bg-warm: #27151b;
+  --gold: #ffd166;
+  --gold-soft: #ffe7a3;
+  --rose: #e63963;
+  --rose-light: #ff85a1;
+  --cream: #fcf5e8;
+  --cream-dark: #f2e4cc;
+  --ink: #3b2421;
+  --ink-muted: #785a53;
+  --book-width: min(88vw, 840px);
+  --book-height: min(64vh, 520px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 20% 20%, #3d182d 0%, var(--bg-mid) 42%, var(--bg-deep) 100%);
+  color: #fff6f0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   Animated Background: Sunflowers, Roses & Floating Hearts
+   ========================================================= */
+.garden-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.35;
+}
+
+.bg-glow-1 {
+  width: 48vw;
+  height: 48vw;
+  top: -12vw;
+  left: -10vw;
+  background: radial-gradient(circle, rgba(255, 195, 77, 0.45), transparent 70%);
+  animation: driftGlow 18s ease-in-out infinite alternate;
+}
+
+.bg-glow-2 {
+  width: 52vw;
+  height: 52vw;
+  bottom: -14vw;
+  right: -12vw;
+  background: radial-gradient(circle, rgba(230, 57, 99, 0.45), transparent 70%);
+  animation: driftGlow 22s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes driftGlow {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(4vw, -3vh) scale(1.12);
+  }
+}
+
+.floating-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.float-item {
+  position: absolute;
+  bottom: -140px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: floatUp linear infinite;
+}
+
+.float-item-inner {
+  display: block;
+  animation: gentleSway ease-in-out infinite alternate;
+}
+
+/* Large Stemmed Sunflowers Emerging from Bottom */
+.bottom-sunflowers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.stemmed-sunflower {
+  position: absolute;
+  bottom: -14px;
+  transform-origin: bottom center;
+  opacity: 0;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.36));
+  animation: emergeFromBottom 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.stemmed-sunflower-sway {
+  transform-origin: bottom center;
+  animation: stemSway ease-in-out infinite alternate;
+}
+
+@keyframes emergeFromBottom {
+  0% {
+    transform: translateY(140px) scale(0.88);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: var(--stem-opacity, 0.88);
+  }
+}
+
+@keyframes stemSway {
+  0% {
+    transform: rotate(calc(var(--sway-deg, 4deg) * -1));
+  }
+  100% {
+    transform: rotate(var(--sway-deg, 4deg));
+  }
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.85) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--item-opacity, 0.72);
+  }
+  85% {
+    opacity: var(--item-opacity, 0.72);
+  }
+  100% {
+    transform: translateY(calc(-115vh - 140px)) scale(1.06) rotate(var(--spin-end, 25deg));
+    opacity: 0;
+  }
+}
+
+@keyframes gentleSway {
+  0% {
+    transform: translateX(-18px) rotate(-8deg);
+  }
+  100% {
+    transform: translateX(18px) rotate(8deg);
+  }
+}
+
+/* =========================================================
+   Top-Right Audio Status Pill
+   ========================================================= */
+.audio-toggle {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 225, 140, 0.35);
+  background: rgba(31, 12, 24, 0.72);
+  backdrop-filter: blur(10px);
+  color: var(--gold-soft);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.audio-toggle:hover {
+  transform: translateY(-1px);
+  background: rgba(54, 21, 41, 0.88);
+  border-color: rgba(255, 225, 140, 0.65);
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+
+.eq-bars span {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--gold);
+  animation: eqBounce 0.9s ease-in-out infinite;
+}
+
+.eq-bars span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.eq-bars span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.audio-toggle.is-paused .eq-bars span {
+  animation: none;
+  height: 4px;
+  opacity: 0.55;
+}
+
+@keyframes eqBounce {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 14px;
+  }
+}
+
+/* =========================================================
+   Stages Layout
+   ========================================================= */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(0.97);
+  transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s ease;
+}
+
+.stage.stage-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+/* =========================================================
+   Stage 1: Music Prompt Gate
+   ========================================================= */
+.gate-card {
+  width: min(92vw, 440px);
+  padding: 38px 32px 34px;
+  border-radius: 26px;
+  text-align: center;
+  background: linear-gradient(160deg, rgba(58, 22, 43, 0.86), rgba(28, 11, 22, 0.92));
+  border: 1px solid rgba(255, 215, 120, 0.28);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  transition: transform 0.35s ease;
+}
+
+.gate-card.nudge {
+  animation: gentleNudge 0.42s ease;
+}
+
+@keyframes gentleNudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-8px) rotate(-1deg);
+  }
+  65% {
+    transform: translateX(8px) rotate(1deg);
+  }
+}
+
+.gate-emblem {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+}
+
+.emblem-svg {
+  width: 100%;
+  height: 100%;
+  animation: pulseSoft 2.8s ease-in-out infinite;
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.gate-kicker {
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  opacity: 0.85;
+  margin-bottom: 8px;
+}
+
+.gate-question {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.95rem, 5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fff9ef;
+  margin-bottom: 10px;
+}
+
+.gate-subtext {
+  font-size: 0.92rem;
+  color: rgba(255, 236, 225, 0.78);
+  margin-bottom: 28px;
+}
+
+.gate-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 28px;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ffd166, #f49f2a);
+  color: #2f1406;
+  box-shadow: 0 10px 26px rgba(255, 183, 3, 0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(255, 183, 3, 0.48);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffeef2;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-2px);
+}
+
+.btn-sweet {
+  background: linear-gradient(135deg, #ff7597, #d62858);
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(230, 57, 99, 0.38);
+}
+
+.btn-sweet:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(230, 57, 99, 0.52);
+}
+
+/* =========================================================
+   Stage 2: Interactive 3D Birthday Card / Book
+   ========================================================= */
+.book-wrapper {
+  width: var(--book-width);
+  height: var(--book-height);
+  perspective: 2200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+}
+
+/* Center single cover cleanly when closed */
+.book.is-closed-front {
+  transform: translateX(-25%);
+}
+
+.book.is-closed-back {
+  transform: translateX(25%);
+}
+
+.book.is-closing-away {
+  transform: translateX(25%) scale(0.84);
+  opacity: 0;
+}
+
+/* Each leaf sits on the right half (left: 50%) and pivots around the center spine (left edge) */
+.leaf {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1);
+  cursor: pointer;
+}
+
+.leaf.flipped {
+  transform: rotateY(-180deg);
+}
+
+.leaf-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.leaf-front {
+  border-radius: 3px 16px 16px 3px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: inset 12px 0 24px rgba(105, 68, 46, 0.1), 0 18px 36px rgba(0, 0, 0, 0.36);
+}
+
+.leaf-back {
+  transform: rotateY(180deg);
+  border-radius: 16px 3px 3px 16px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: inset -12px 0 24px rgba(105, 68, 46, 0.1), 0 18px 36px rgba(0, 0, 0, 0.36);
+}
+
+/* Front Cover Design */
+.cover-front {
+  background: linear-gradient(145deg, #741b38 0%, #4d1025 55%, #320918 100%);
+  color: #fff6e6;
+  padding: 28px 26px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 1px solid rgba(255, 215, 120, 0.35);
+  box-shadow: inset 16px 0 28px rgba(0, 0, 0, 0.35), 0 22px 45px rgba(0, 0, 0, 0.5);
+}
+
+.cover-frame {
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid rgba(255, 214, 118, 0.45);
+  border-radius: 10px;
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.cover-frame::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px dashed rgba(255, 214, 118, 0.28);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.cover-badge {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 14px;
+}
+
+.cover-floral-icon {
+  width: 78px;
+  height: 78px;
+  margin-bottom: 14px;
+}
+
+.cover-title {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(2.1rem, 4.6vw, 3.1rem);
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.1;
+  margin-bottom: 12px;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.cover-subtitle {
+  font-size: 0.84rem;
+  color: rgba(255, 240, 224, 0.8);
+  letter-spacing: 0.04em;
+}
+
+/* Back Cover Design */
+.cover-back {
+  background: linear-gradient(145deg, #5e152d 0%, #3d0c1d 65%, #2b0713 100%);
+  color: #ffeec8;
+  padding: 28px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 1px solid rgba(255, 215, 120, 0.3);
+}
+
+.back-cover-note {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--gold-soft);
+  max-width: 80%;
+}
+
+/* Left Page: Photo Page */
+.photo-page {
+  padding: 24px 24px 20px;
+  background: linear-gradient(to left, #f5e9d4 0%, var(--cream) 14%);
+  justify-content: center;
+  align-items: center;
+}
+
+.polaroid-frame {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 14px 14px 36px;
+  box-shadow: 0 10px 26px rgba(72, 42, 24, 0.16), 0 1px 4px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transform: rotate(-1.1deg);
+}
+
+.photo-slot {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fbe8d3, #f7d8de);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+}
+
+.photo-slot video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #140810;
+  display: block;
+  border-radius: 4px;
+}
+
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  color: #8b5a55;
+  background: radial-gradient(circle at 30% 30%, #fff6e8, #f7dce1);
+}
+
+.photo-placeholder svg {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 10px;
+  opacity: 0.85;
+}
+
+.photo-placeholder span {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.photo-placeholder small {
+  margin-top: 4px;
+  font-size: 0.72rem;
+  opacity: 0.72;
+}
+
+.photo-caption {
+  position: absolute;
+  bottom: 8px;
+  left: 14px;
+  right: 14px;
+  text-align: center;
+  font-family: "Dancing Script", cursive;
+  font-size: 1.25rem;
+  color: #4f2f2b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Right Page: Vacant / Spacious Stationery Writing Page */
+.writing-page {
+  padding: 28px 30px 24px 32px;
+  background: linear-gradient(to right, #f3e6cf 0%, var(--cream) 12%);
+}
+
+.writing-sheet {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* Subtle ruled stationery lines leaving the page clean and open for writing */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 33px,
+    rgba(164, 126, 98, 0.2) 33px,
+    rgba(164, 126, 98, 0.2) 34px
+  );
+  background-position: 0 26px;
+}
+
+.writing-sheet--long {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 23px,
+    rgba(164, 126, 98, 0.16) 23px,
+    rgba(164, 126, 98, 0.16) 24px
+  );
+  background-position: 0 18px;
+}
+
+.writing-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 26px;
+  margin-bottom: 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(120, 90, 83, 0.65);
+}
+
+.writing-sheet--long .writing-header {
+  min-height: 12px;
+  margin-bottom: 4px;
+}
+
+.writing-body {
+  flex: 1;
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(1.22rem, 2.2vw, 1.52rem);
+  line-height: 34px;
+  color: #472824;
+  white-space: pre-wrap;
+  overflow-y: auto;
+  padding-top: 2px;
+}
+
+.writing-body--long {
+  font-size: clamp(0.92rem, 1.48vw, 1.12rem);
+  line-height: 24px;
+  padding-top: 0;
+}
+
+/* Blank / Decorative Left Stationery Page */
+.blank-left-page {
+  padding: 28px;
+  background: linear-gradient(to left, #f3e6cf 0%, var(--cream) 14%);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.blank-left-note {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: #8c4252;
+  opacity: 0.85;
+}
+
+/* Full-Spread Double-Page Video Overlay (Memory 06 fills both pages) */
+.full-spread-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  border-radius: 16px;
+  padding: 20px 24px 18px;
+  background: linear-gradient(135deg, #fdf6e9 0%, #f5e6cf 50%, #fdf6e9 100%);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.44), inset 0 0 0 1px rgba(185, 144, 108, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.full-spread-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.full-spread-frame {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 12px 12px 38px;
+  box-shadow: 0 12px 30px rgba(72, 42, 24, 0.18);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.full-spread-frame video {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #12070e;
+  border-radius: 6px;
+  display: block;
+}
+
+.full-spread-caption {
+  position: absolute;
+  bottom: 8px;
+  left: 14px;
+  right: 14px;
+  text-align: center;
+  font-family: "Dancing Script", cursive;
+  font-size: 1.35rem;
+  color: #4f2f2b;
+}
+
+.page-number {
+  position: absolute;
+  bottom: 10px;
+  right: 18px;
+  font-size: 0.72rem;
+  color: rgba(120, 90, 83, 0.55);
+  letter-spacing: 0.08em;
+}
+
+.photo-page .page-number,
+.blank-left-page .page-number {
+  right: auto;
+  left: 18px;
+}
+
+/* Book Controls */
+.book-controls {
+  position: relative;
+  z-index: 20;
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-btn {
+  border: 1px solid rgba(255, 225, 140, 0.38);
+  background: rgba(34, 12, 26, 0.92);
+  color: var(--gold-soft);
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(65, 25, 48, 0.96);
+}
+
+.nav-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.page-indicator {
+  font-size: 0.86rem;
+  color: rgba(255, 240, 224, 0.96);
+  min-width: 108px;
+  text-align: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(27, 10, 21, 0.78);
+  border: 1px solid rgba(255, 225, 140, 0.22);
+  backdrop-filter: blur(8px);
+}
+
+.book-hint {
+  position: relative;
+  z-index: 20;
+  margin-top: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(27, 10, 21, 0.7);
+  font-size: 0.76rem;
+  color: rgba(255, 232, 214, 0.86);
+}
+
+/* =========================================================
+   Stage 3: Bouquet & Dairy Milk Bubbly Pop-up Finale
+   ========================================================= */
+.finale-container {
+  position: relative;
+  width: min(94vw, 880px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.burst-sparkles {
+  position: absolute;
+  inset: -40px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.sparkle-dot {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  animation: burstOut 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes burstOut {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0);
+    opacity: 0;
+  }
+}
+
+.gift-showcase {
+  width: min(90vw, 450px);
+  transform: scale(0.45) translateY(45px);
+  opacity: 0;
+}
+
+.stage-active .gift-showcase {
+  animation: giftPopUp 0.95s cubic-bezier(0.22, 1.28, 0.36, 1) 0.12s forwards;
+}
+
+@keyframes giftPopUp {
+  0% {
+    transform: scale(0.45) translateY(50px);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.04) translateY(-4px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.bouquet-chocolate-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.flower-sway-1 {
+  animation: flowerBob 4.2s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.flower-sway-2 {
+  animation: flowerBob 5s ease-in-out infinite alternate-reverse;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes flowerBob {
+  0% {
+    filter: brightness(1);
+  }
+  100% {
+    filter: brightness(1.06);
+  }
+}
+
+.finale-message-card {
+  width: min(92vw, 580px);
+  padding: 24px 28px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(56, 21, 41, 0.84), rgba(26, 10, 20, 0.9));
+  border: 1px solid rgba(255, 215, 120, 0.32);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.stage-active .finale-message-card {
+  animation: fadeUpMessage 0.8s ease 0.45s forwards;
+}
+
+@keyframes fadeUpMessage {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.finale-heading {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(1.85rem, 4.4vw, 2.5rem);
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.finale-message {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.08rem, 2.3vw, 1.28rem);
+  line-height: 1.55;
+  color: #fff6ed;
+  white-space: pre-line;
+  margin-bottom: 8px;
+}
+
+.finale-signature {
+  font-family: "Dancing Script", cursive;
+  font-size: 1.32rem;
+  color: var(--rose-light);
+  text-align: right;
+  max-width: 340px;
+  margin: 2px auto 18px;
+}
+
+.finale-btn {
+  padding: 11px 30px;
+}
+
+/* =========================================================
+   Stage 4: Black Page with Repeat Prompt
+   ========================================================= */
+.black-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 1.15s ease, visibility 1.15s ease;
+}
+
+.black-stage.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.black-content {
+  text-align: center;
+  max-width: 440px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.9s ease 0.55s, transform 0.9s ease 0.55s;
+}
+
+.black-stage.active .black-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.black-title {
+  font-size: 0.78rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 12px;
+}
+
+.black-prompt {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.9rem, 5vw, 2.55rem);
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 28px;
+}
+
+.repeat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.repeat-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.75);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   Responsive Tweaks
+   ========================================================= */
+@media (max-width: 720px) {
+  :root {
+    --book-width: 94vw;
+    --book-height: min(56vh, 400px);
+  }
+
+  .photo-page {
+    padding: 12px 10px;
+  }
+
+  .polaroid-frame {
+    padding: 8px 8px 26px;
+  }
+
+  .photo-caption {
+    font-size: 1rem;
+    bottom: 4px;
+  }
+
+  .writing-page {
+    padding: 16px 14px 14px 16px;
+  }
+
+  .writing-sheet {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 25px,
+      rgba(164, 126, 98, 0.2) 25px,
+      rgba(164, 126, 98, 0.2) 26px
+    );
+    background-position: 0 22px;
+  }
+
+  .writing-body {
+    font-size: 1.02rem;
+    line-height: 26px;
+  }
+
+  .writing-sheet--long {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 19px,
+      rgba(164, 126, 98, 0.16) 19px,
+      rgba(164, 126, 98, 0.16) 20px
+    );
+    background-position: 0 14px;
+  }
+
+  .writing-body--long {
+    font-size: 0.86rem;
+    line-height: 20px;
+  }
+
+  .finale-message-card {
+    padding: 18px 18px;
+  }
+}

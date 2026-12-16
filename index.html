@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated Background: Sunflowers, Roses & Floating Hearts -->
+  <div id="garden-bg" class="garden-bg" aria-hidden="true">
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div id="floating-layer" class="floating-layer"></div>
+    <div id="bottom-sunflowers" class="bottom-sunflowers"></div>
+  </div>
+
+  <!-- Top-right Music Status Control (visible after music starts) -->
+  <button
+    id="audio-toggle"
+    class="audio-toggle hidden"
+    type="button"
+    aria-label="Toggle music"
+    title="Pause or resume music"
+  >
+    <span class="eq-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span id="audio-label">Music Playing</span>
+  </button>
+
+  <!-- STAGE 1: Music Choice Prompt -->
+  <main id="music-gate" class="stage stage-active" aria-live="polite">
+    <div class="gate-card">
+      <div class="gate-emblem" aria-hidden="true">
+        <svg viewBox="0 0 80 80" class="emblem-svg">
+          <circle cx="40" cy="40" r="34" fill="rgba(255, 215, 110, 0.16)" stroke="rgba(255, 200, 90, 0.45)" stroke-width="1.5" />
+          <path d="M46 22v26.5a6.5 6.5 0 1 1-3-5.48V28l-13 3.4V49.5a6.5 6.5 0 1 1-3-5.48V26.2c0-1.35.9-2.53 2.2-2.88l14.5-3.9A1.8 1.8 0 0 1 46 21.15V22z" fill="#ffe18c" />
+        </svg>
+      </div>
+      <p id="gate-kicker" class="gate-kicker">Before we begin...</p>
+      <h1 id="gate-question" class="gate-question">Do you want music?</h1>
+      <p id="gate-subtext" class="gate-subtext">Mana mat karna.. sunle</p>
+      <div id="gate-buttons" class="gate-buttons">
+        <button id="btn-yes" class="btn btn-primary" type="button">Yes</button>
+        <button id="btn-no" class="btn btn-secondary" type="button">No</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- STAGE 2: Interactive 3D Flipbook Birthday Card -->
+  <section id="card-stage" class="stage" aria-label="Interactive birthday card">
+    <div class="book-wrapper">
+      <div id="book" class="book is-closed-front" role="region" aria-label="Birthday wish book">
+        <!-- Leaves are dynamically built from config.js by script.js -->
+      </div>
+    </div>
+
+    <div class="book-controls">
+      <button id="prev-page-btn" class="nav-btn" type="button" aria-label="Previous page">
+        &larr; Prev
+      </button>
+      <span id="page-indicator" class="page-indicator">Cover</span>
+      <button id="next-page-btn" class="nav-btn" type="button" aria-label="Next page">
+        Next &rarr;
+      </button>
+    </div>
+    <p id="book-hint" class="book-hint">Click the page or use Next / Prev to turn pages</p>
+  </section>
+
+  <!-- STAGE 3: Bouquet of Sunflowers & Roses + Dairy Milk Bubbly Pop-up -->
+  <section id="finale-stage" class="stage" aria-label="Bouquet and chocolate surprise">
+    <div class="finale-container">
+      <div id="burst-sparkles" class="burst-sparkles" aria-hidden="true"></div>
+
+      <div class="gift-showcase">
+        <!-- Handcrafted Bouquet of Sunflowers & Roses + Dairy Milk Bubbly SVG -->
+        <svg
+          class="bouquet-chocolate-svg"
+          viewBox="0 0 540 430"
+          role="img"
+          aria-label="A bouquet of sunflowers and roses with a Dairy Milk Bubbly chocolate bar"
+        >
+          <defs>
+            <!-- Wrapper & Ribbon Gradients -->
+            <linearGradient id="kraftWrap" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f3dfc1" />
+              <stop offset="55%" stop-color="#e3c093" />
+              <stop offset="100%" stop-color="#c99c67" />
+            </linearGradient>
+            <linearGradient id="kraftInner" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fff4e3" />
+              <stop offset="100%" stop-color="#e5c79e" />
+            </linearGradient>
+            <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#a8183b" />
+              <stop offset="50%" stop-color="#e43b63" />
+              <stop offset="100%" stop-color="#9e1435" />
+            </linearGradient>
+            <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6ca34f" />
+              <stop offset="100%" stop-color="#2f5f28" />
+            </linearGradient>
+            <!-- Sunflower Gradients -->
+            <linearGradient id="sunPetal" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffe761" />
+              <stop offset="65%" stop-color="#ffb703" />
+              <stop offset="100%" stop-color="#e07a00" />
+            </linearGradient>
+            <radialGradient id="sunCenter" cx="42%" cy="38%" r="60%">
+              <stop offset="0%" stop-color="#704214" />
+              <stop offset="60%" stop-color="#432309" />
+              <stop offset="100%" stop-color="#241002" />
+            </radialGradient>
+            <!-- Rose Gradients -->
+            <radialGradient id="redRoseGrad" cx="45%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#ff6b8b" />
+              <stop offset="45%" stop-color="#d61c4e" />
+              <stop offset="100%" stop-color="#7b0929" />
+            </radialGradient>
+            <radialGradient id="blushRoseGrad" cx="45%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#ffdce5" />
+              <stop offset="55%" stop-color="#f284a2" />
+              <stop offset="100%" stop-color="#b83b60" />
+            </radialGradient>
+            <!-- Cadbury Dairy Milk Bubbly Gradients -->
+            <linearGradient id="cadburyPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#5d2296" />
+              <stop offset="50%" stop-color="#3f116b" />
+              <stop offset="100%" stop-color="#280747" />
+            </linearGradient>
+            <linearGradient id="goldFoil" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff0a6" />
+              <stop offset="50%" stop-color="#f4c44e" />
+              <stop offset="100%" stop-color="#c98b18" />
+            </linearGradient>
+            <radialGradient id="chocoBubble" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#8b5537" />
+              <stop offset="55%" stop-color="#5a311b" />
+              <stop offset="100%" stop-color="#361a0c" />
+            </radialGradient>
+            <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000000" flood-opacity="0.32" />
+            </filter>
+          </defs>
+
+          <!-- Soft Ground Shadow -->
+          <ellipse cx="270" cy="402" rx="175" ry="18" fill="rgba(0,0,0,0.28)" />
+
+          <!-- BOUQUET GROUP (Left-Center) -->
+          <g class="bouquet-group" filter="url(#softShadow)">
+            <!-- Back Kraft Paper Cone -->
+            <polygon points="108,162 292,162 214,386 186,386" fill="url(#kraftInner)" />
+
+            <!-- Greenery / Foliage Leaves -->
+            <path d="M122,165 C84,132 76,94 114,92 C136,114 140,145 122,165 Z" fill="url(#leafGrad)" />
+            <path d="M278,165 C318,132 326,94 288,92 C266,114 262,145 278,165 Z" fill="url(#leafGrad)" />
+            <path d="M168,125 C140,78 154,36 184,54 C196,76 188,108 168,125 Z" fill="url(#leafGrad)" />
+            <path d="M235,125 C262,78 248,36 218,54 C206,76 214,108 235,125 Z" fill="url(#leafGrad)" />
+            <path d="M95,205 C56,190 48,160 80,152 C104,164 108,190 95,205 Z" fill="url(#leafGrad)" />
+            <path d="M306,205 C345,190 353,160 321,152 C297,164 293,190 306,205 Z" fill="url(#leafGrad)" />
+
+            <!-- Baby's breath tiny white accents -->
+            <g fill="#fff8ee" opacity="0.92">
+              <circle cx="102" cy="128" r="4" /><circle cx="112" cy="118" r="3.5" /><circle cx="94" cy="116" r="3" />
+              <circle cx="298" cy="126" r="4" /><circle cx="288" cy="115" r="3.5" /><circle cx="308" cy="116" r="3" />
+              <circle cx="200" cy="60" r="4" /><circle cx="190" cy="52" r="3" /><circle cx="212" cy="53" r="3.2" />
+            </g>
+
+            <!-- Top Center Sunflower -->
+            <g transform="translate(200, 108)" class="flower-sway-1">
+              <g>
+                <ellipse cx="0" cy="-38" rx="9" ry="22" fill="url(#sunPetal)" transform="rotate(0)" />
+                <ellipse cx="0" cy="-38" rx="9" ry="22" fill="url(#sunPetal)" transform="rotate(24)" />
+                <ellipse cx="0" cy="-38" rx="9" ry="22" fill="url(#sunPetal)" transform="rotate(48)" />
+                <ellipse cx="0" cy="-38" rx="9" ry="22" fill="url(#sunPetal)" transform="rotate(72)" />
+                <ellipse cx="0" cy="-38" rx="9" ry="22" fill="url(#sunPetal)" transform="rotate(96)" />
+                <ellipse cx="0" cy="-38" rx="9" ry="22" fill="url(#sunPetal)" transform="rotate(120)" />
+                <ellipse cx="0" cy="-38" rx="9" ry="22" fill="url(#sunPetal)" transform="rotate(144)" />
+                <ellipse cx="0" cy="-38" rx="9" ry="22" fill="url(#sunPetal)" transform="rotate(168)" />
+                <ellipse cx="0" cy="-38" rx="9" ry="22" fill="url(#sunPetal)" transform="rotate(192)" />
+                <ellipse cx="0" cy="-38" rx="9" ry="22" fill="url(#sunPetal)" transform="rotate(216)" />
+                <ellipse cx="0" cy="-38" rx="9" ry="22" fill="url(#sunPetal)" transform="rotate(240)" />
+                <ellipse cx="0" cy="-38" rx="9" ry="22" fill="url(#sunPetal)" transform="rotate(264)" />
+                <ellipse cx="0" cy="-38" rx="9" ry="22" fill="url(#sunPetal)" transform="rotate(288)" />
+                <ellipse cx="0" cy="-38" rx="9" ry="22" fill="url(#sunPetal)" transform="rotate(312)" />
+                <ellipse cx="0" cy="-38" rx="9" ry="22" fill="url(#sunPetal)" transform="rotate(336)" />
+              </g>
+              <circle cx="0" cy="0" r="23" fill="url(#sunCenter)" stroke="#c27808" stroke-width="2" />
+              <g fill="#9e6224" opacity="0.75">
+                <circle cx="-7" cy="-6" r="1.8" /><circle cx="6" cy="-7" r="1.8" /><circle cx="0" cy="-12" r="1.6" />
+                <circle cx="-11" cy="3" r="1.6" /><circle cx="11" cy="4" r="1.6" /><circle cx="0" cy="0" r="2" />
+                <circle cx="-5" cy="9" r="1.8" /><circle cx="6" cy="9" r="1.8" /><circle cx="0" cy="13" r="1.5" />
+              </g>
+            </g>
+
+            <!-- Left Sunflower -->
+            <g transform="translate(132, 154) scale(0.86)" class="flower-sway-2">
+              <g>
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(0)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(30)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(60)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(90)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(120)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(150)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(180)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(210)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(240)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(270)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(300)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(330)" />
+              </g>
+              <circle cx="0" cy="0" r="20" fill="url(#sunCenter)" stroke="#c27808" stroke-width="2" />
+            </g>
+
+            <!-- Right Sunflower -->
+            <g transform="translate(268, 152) scale(0.86)" class="flower-sway-2">
+              <g>
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(15)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(45)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(75)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(105)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(135)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(165)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(195)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(225)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(255)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(285)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(315)" />
+                <ellipse cx="0" cy="-36" rx="8.5" ry="20" fill="url(#sunPetal)" transform="rotate(345)" />
+              </g>
+              <circle cx="0" cy="0" r="20" fill="url(#sunCenter)" stroke="#c27808" stroke-width="2" />
+            </g>
+
+            <!-- Center Deep Red Rose -->
+            <g transform="translate(200, 178)">
+              <circle cx="-12" cy="2" r="20" fill="#8b0d30" />
+              <circle cx="12" cy="2" r="20" fill="#9a1037" />
+              <circle cx="0" cy="-8" r="21" fill="url(#redRoseGrad)" />
+              <circle cx="-8" cy="5" r="16" fill="url(#redRoseGrad)" />
+              <circle cx="9" cy="5" r="16" fill="url(#redRoseGrad)" />
+              <path d="M-12,-4 C-10,-16 10,-16 12,-4 C12,8 -10,10 -12,-4 Z" fill="#e62b5a" />
+              <path d="M-7,-3 C-5,-11 6,-10 7,-2 C5,5 -5,5 -7,-3 Z" fill="#ff7394" opacity="0.85" />
+              <path d="M-4,-2 C0,-7 5,-4 3,1 C0,4 -4,2 -4,-2 Z" fill="#880929" />
+            </g>
+
+            <!-- Left Blush Pink Rose -->
+            <g transform="translate(154, 198) scale(0.84)">
+              <circle cx="-10" cy="2" r="18" fill="#a82d52" />
+              <circle cx="10" cy="2" r="18" fill="#b7365d" />
+              <circle cx="0" cy="-6" r="19" fill="url(#blushRoseGrad)" />
+              <path d="M-11,-2 C-9,-14 9,-14 11,-2 C11,8 -9,9 -11,-2 Z" fill="#f99eb7" />
+              <path d="M-5,-2 C-2,-8 6,-7 5,0 C3,4 -4,4 -5,-2 Z" fill="#ffd9e3" />
+            </g>
+
+            <!-- Right Crimson Rose -->
+            <g transform="translate(246, 196) scale(0.84)">
+              <circle cx="-10" cy="2" r="18" fill="#88092b" />
+              <circle cx="10" cy="2" r="18" fill="#9b0e34" />
+              <circle cx="0" cy="-6" r="19" fill="url(#redRoseGrad)" />
+              <path d="M-11,-2 C-9,-14 9,-14 11,-2 C11,8 -9,9 -11,-2 Z" fill="#ee3866" />
+              <path d="M-5,-2 C-2,-8 6,-7 5,0 C3,4 -4,4 -5,-2 Z" fill="#ff8aa6" />
+            </g>
+
+            <!-- Front Kraft Wrapping Cone -->
+            <path
+              d="M98,195 Q200,235 302,195 L224,390 Q200,400 176,390 Z"
+              fill="url(#kraftWrap)"
+              stroke="#b68550"
+              stroke-width="1.5"
+            />
+            <!-- Folded Lapel Flaps -->
+            <path d="M98,195 L196,264 L176,390 Z" fill="#dcb27e" opacity="0.55" />
+            <path d="M302,195 L204,264 L224,390 Z" fill="#c89a63" opacity="0.45" />
+
+            <!-- Satin Ribbon & Bow -->
+            <path d="M158,288 Q200,302 242,288 L238,306 Q200,318 162,306 Z" fill="url(#ribbonGrad)" />
+            <path d="M196,298 L166,356 L182,360 L200,305 Z" fill="#c71d46" />
+            <path d="M204,298 L234,356 L218,360 L200,305 Z" fill="#d92652" />
+            <path d="M200,295 C172,272 152,292 174,306 C185,311 196,304 200,295 Z" fill="url(#ribbonGrad)" />
+            <path d="M200,295 C228,272 248,292 226,306 C215,311 204,304 200,295 Z" fill="url(#ribbonGrad)" />
+            <circle cx="200" cy="297" r="9" fill="#f0446e" stroke="#9e1435" stroke-width="1.5" />
+          </g>
+
+          <!-- DAIRY MILK BUBBLY CHOCOLATE BAR (Right Side, Tilted & Popping Up) -->
+          <g class="chocolate-group" transform="translate(362, 232) rotate(13)" filter="url(#softShadow)">
+            <!-- Exposed Bubbly Chocolate Domes Peeking Out Top -->
+            <g transform="translate(-52, -138)">
+              <rect x="6" y="4" width="92" height="44" rx="10" fill="#462210" />
+              <circle cx="24" cy="20" r="14" fill="url(#chocoBubble)" />
+              <circle cx="52" cy="18" r="15" fill="url(#chocoBubble)" />
+              <circle cx="80" cy="20" r="14" fill="url(#chocoBubble)" />
+              <circle cx="38" cy="34" r="13" fill="url(#chocoBubble)" />
+              <circle cx="66" cy="34" r="13" fill="url(#chocoBubble)" />
+            </g>
+
+            <!-- Gold Foil Rim -->
+            <rect x="-56" y="-108" width="112" height="10" rx="3" fill="url(#goldFoil)" />
+
+            <!-- Main Cadbury Purple Wrapper -->
+            <rect x="-58" y="-102" width="116" height="222" rx="10" fill="url(#cadburyPurple)" stroke="#7a3bc0" stroke-width="1.5" />
+
+            <!-- Decorative Wrapper Top & Bottom Crimp -->
+            <rect x="-58" y="110" width="116" height="14" rx="4" fill="#2e0a52" />
+
+            <!-- Milk Splash & Golden Swirl Accent -->
+            <path
+              d="M-54,-46 Q-12,-66 28,-42 T56,-52 L56,-22 Q16,-8 -24,-28 T-54,-18 Z"
+              fill="#fffaf0"
+              opacity="0.93"
+            />
+            <path
+              d="M-46,-28 Q0,-45 48,-24"
+              fill="none"
+              stroke="url(#goldFoil)"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+
+            <!-- Iconic Typography -->
+            <text
+              x="0"
+              y="-68"
+              text-anchor="middle"
+              fill="#ffe48f"
+              font-family="'Dancing Script', cursive"
+              font-size="22"
+              font-weight="700"
+            >
+              Cadbury
+            </text>
+            <text
+              x="0"
+              y="8"
+              text-anchor="middle"
+              fill="#ffffff"
+              font-family="'Cormorant Garamond', Georgia, serif"
+              font-size="23"
+              font-weight="700"
+              letter-spacing="0.5"
+            >
+              Dairy Milk
+            </text>
+
+            <!-- BUBBLY Bubble Badge -->
+            <g transform="translate(0, 44)">
+              <circle cx="-30" cy="0" r="12" fill="#7c37c9" stroke="#ffe188" stroke-width="1.4" />
+              <circle cx="-12" cy="-3" r="14" fill="#8942d6" stroke="#ffe188" stroke-width="1.4" />
+              <circle cx="10" cy="-2" r="14" fill="#8942d6" stroke="#ffe188" stroke-width="1.4" />
+              <circle cx="30" cy="1" r="12" fill="#7c37c9" stroke="#ffe188" stroke-width="1.4" />
+              <text
+                x="0"
+                y="5"
+                text-anchor="middle"
+                fill="#ffe588"
+                font-family="'Poppins', sans-serif"
+                font-size="14.5"
+                font-weight="700"
+                letter-spacing="1.4"
+              >
+                BUBBLY
+              </text>
+            </g>
+
+            <!-- Cute Bubbly Chocolate Circles Illustration at Bottom of Wrapper -->
+            <g transform="translate(0, 84)" opacity="0.95">
+              <circle cx="-22" cy="0" r="9" fill="url(#chocoBubble)" stroke="#8c5434" stroke-width="1" />
+              <circle cx="0" cy="-4" r="11" fill="url(#chocoBubble)" stroke="#8c5434" stroke-width="1" />
+              <circle cx="22" cy="0" r="9" fill="url(#chocoBubble)" stroke="#8c5434" stroke-width="1" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="finale-message-card">
+        <h2 id="finale-heading" class="finale-heading">A Little Something For You</h2>
+        <p id="finale-message" class="finale-message"></p>
+        <p id="finale-signature" class="finale-signature"></p>
+        <button id="finale-continue-btn" class="btn btn-primary finale-btn" type="button">
+          Continue
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 4: Black Page with Prompt to Repeat -->
+  <section id="black-stage" class="black-stage" aria-label="Ending repeat screen">
+    <div class="black-content">
+      <p id="black-title" class="black-title">The End</p>
+      <h2 id="black-prompt" class="black-prompt">Would you like to repeat it?</h2>
+      <button id="repeat-btn" class="repeat-btn" type="button">
+        <span aria-hidden="true">&#8635;</span>
+        <span id="repeat-btn-text">Repeat</span>
+      </button>
+    </div>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
