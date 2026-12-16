@@ -73,8 +73,7 @@ window.BIRTHDAY_CONFIG = {
     {
       video: "assets/video/ending-video.mp4",
       caption: "Memory 06",
-      fullSpread: true,
-      writing: "",
+      writing: "gubluu baccha <3",
       date: "",
     },
     {
@@ -95,7 +94,7 @@ window.BIRTHDAY_CONFIG = {
     heading: "A Little Something For You",
     message:
       "I really wish you a very good HAPPY BIRTHDAY\nand i just wanna thank you for everything,\nHappy 22 pechi.. buri hoye jacchis :)\nReally miss you a lot re kiddo\nLove you ♡",
-    signature: "-keblachoron",
+    signature: "-Rup",
     continueButtonText: "Continue",
   },
 
