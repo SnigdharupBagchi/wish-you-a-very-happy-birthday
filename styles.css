@@ -711,19 +711,56 @@ body {
 
 .writing-body {
   flex: 1;
+  min-height: 0;
   font-family: "Dancing Script", cursive;
   font-size: clamp(1.22rem, 2.2vw, 1.52rem);
   line-height: 34px;
   color: #472824;
   white-space: pre-wrap;
   overflow-y: auto;
-  padding-top: 2px;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  user-select: text;
+  padding: 2px 6px 20px 0;
+  transform: translateZ(1px);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(140, 82, 74, 0.35) transparent;
+}
+
+.writing-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.writing-body::-webkit-scrollbar-thumb {
+  background: rgba(140, 82, 74, 0.35);
+  border-radius: 999px;
 }
 
 .writing-body--long {
   font-size: clamp(0.92rem, 1.48vw, 1.12rem);
   line-height: 24px;
   padding-top: 0;
+}
+
+.scroll-cue {
+  display: none;
+  position: absolute;
+  bottom: 8px;
+  left: 16px;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: rgba(120, 74, 68, 0.78);
+  pointer-events: none;
+}
+
+.writing-page.is-scrollable .writing-body {
+  -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
+}
+
+.writing-page.is-scrollable .scroll-cue {
+  display: inline-block;
 }
 
 /* Blank / Decorative Left Stationery Page */
@@ -1099,12 +1136,12 @@ body {
    ========================================================= */
 @media (max-width: 720px) {
   :root {
-    --book-width: 94vw;
-    --book-height: min(56vh, 400px);
+    --book-width: 96vw;
+    --book-height: min(68vh, 520px);
   }
 
   .photo-page {
-    padding: 12px 10px;
+    padding: 10px 8px;
   }
 
   .polaroid-frame {
@@ -1117,39 +1154,60 @@ body {
   }
 
   .writing-page {
-    padding: 16px 14px 14px 16px;
+    padding: 14px 10px 26px 12px;
   }
 
   .writing-sheet {
     background-image: repeating-linear-gradient(
       to bottom,
       transparent 0px,
-      transparent 25px,
-      rgba(164, 126, 98, 0.2) 25px,
-      rgba(164, 126, 98, 0.2) 26px
+      transparent 23px,
+      rgba(164, 126, 98, 0.14) 23px,
+      rgba(164, 126, 98, 0.14) 24px
     );
-    background-position: 0 22px;
+    background-position: 0 18px;
   }
 
   .writing-body {
-    font-size: 1.02rem;
-    line-height: 26px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: 1.04rem;
+    line-height: 24px;
+    color: #2c1512;
   }
 
   .writing-sheet--long {
     background-image: repeating-linear-gradient(
       to bottom,
       transparent 0px,
-      transparent 19px,
-      rgba(164, 126, 98, 0.16) 19px,
-      rgba(164, 126, 98, 0.16) 20px
+      transparent 21px,
+      rgba(164, 126, 98, 0.11) 21px,
+      rgba(164, 126, 98, 0.11) 22px
     );
-    background-position: 0 14px;
+    background-position: 0 12px;
   }
 
   .writing-body--long {
-    font-size: 0.86rem;
-    line-height: 20px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: 0.96rem;
+    line-height: 22px;
+  }
+
+  .book-controls {
+    gap: 10px;
+  }
+
+  .nav-btn {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .page-indicator {
+    min-width: 88px;
+    padding: 6px 10px;
+    font-size: 0.8rem;
   }
 
   .finale-message-card {

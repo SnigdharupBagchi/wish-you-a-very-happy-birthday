@@ -736,6 +736,20 @@
     const body = document.createElement("div");
     body.className = isLong ? "writing-body writing-body--long" : "writing-body";
     body.textContent = text;
+    body.addEventListener("click", (e) => {
+      if (body.scrollHeight > body.clientHeight + 2) {
+        e.stopPropagation();
+      }
+    });
+
+    const scrollCue = document.createElement("span");
+    scrollCue.className = "scroll-cue";
+    scrollCue.innerHTML = "Scroll &darr;";
+
+    body.addEventListener("scroll", () => {
+      const atBottom = body.scrollTop + body.clientHeight >= body.scrollHeight - 8;
+      scrollCue.style.opacity = atBottom ? "0" : "1";
+    });
 
     const pageNum = document.createElement("span");
     pageNum.className = "page-number";
@@ -744,6 +758,7 @@
     sheet.appendChild(header);
     sheet.appendChild(body);
     div.appendChild(sheet);
+    div.appendChild(scrollCue);
     div.appendChild(pageNum);
     return div;
   }
@@ -843,7 +858,20 @@
     });
 
     syncBookState(-1);
+    window.requestAnimationFrame(updateScrollableFlags);
   }
+
+  function updateScrollableFlags() {
+    const pagesEls = bookEl.querySelectorAll(".writing-page");
+    pagesEls.forEach((pageEl) => {
+      const body = pageEl.querySelector(".writing-body");
+      if (!body) return;
+      const canScroll = body.scrollHeight > body.clientHeight + 2;
+      pageEl.classList.toggle("is-scrollable", canScroll);
+    });
+  }
+
+  window.addEventListener("resize", updateScrollableFlags);
 
   function syncBookState(movingLeafIndex) {
     bookEl.classList.toggle("is-closed-front", currentStep === 0);
@@ -851,7 +879,9 @@
 
     leafElements.forEach((leaf, idx) => {
       const isFlipped = idx < currentStep;
+      const isVisibleFace = idx === currentStep || idx === currentStep - 1;
       leaf.classList.toggle("flipped", isFlipped);
+      leaf.style.pointerEvents = isVisibleFace ? "auto" : "none";
 
       if (idx === movingLeafIndex) {
         leaf.style.zIndex = String(totalLeaves + 10);
@@ -913,6 +943,7 @@
     currentStep = clamped;
     syncBookState(movingLeafIndex);
     syncPageVideos();
+    window.requestAnimationFrame(updateScrollableFlags);
 
     // When the user closes the card at the end, reveal the Bouquet + Dairy Milk Bubbly pop-up!
     if (currentStep === totalLeaves) {
@@ -946,15 +977,29 @@
 
   // Touch / Pointer swipe support on the book
   let touchStartX = null;
+  let touchStartY = null;
+  let touchStartedInScrollable = false;
+
   bookEl.addEventListener("touchstart", (e) => {
-    touchStartX = e.changedTouches[0].clientX;
+    const t = e.changedTouches[0];
+    touchStartX = t.clientX;
+    touchStartY = t.clientY;
+    const body = e.target && e.target.closest ? e.target.closest(".writing-body") : null;
+    touchStartedInScrollable = Boolean(body && body.scrollHeight > body.clientHeight + 2);
   }, { passive: true });
 
   bookEl.addEventListener("touchend", (e) => {
-    if (touchStartX === null) return;
-    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (touchStartX === null || touchStartY === null) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchStartX;
+    const dy = t.clientY - touchStartY;
+    const inScrollable = touchStartedInScrollable;
     touchStartX = null;
-    if (Math.abs(dx) > 42) {
+    touchStartY = null;
+    touchStartedInScrollable = false;
+
+    const minX = inScrollable ? 75 : 45;
+    if (Math.abs(dx) > minX && Math.abs(dx) > Math.abs(dy) * 1.6) {
       if (dx < 0) goToStep(currentStep + 1);
       else goToStep(currentStep - 1);
     }
