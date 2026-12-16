@@ -615,7 +615,38 @@
     if (pageData.blankLeft) {
       const div = document.createElement("div");
       div.className = "leaf-face leaf-back blank-left-page";
-      if (pageData.leftNote) {
+      if (pageData.leftOrnament) {
+        const card = document.createElement("div");
+        card.className = "blank-left-ornate";
+        card.innerHTML = `
+          <svg class="blank-left-ornate-svg" viewBox="0 0 120 96" aria-hidden="true">
+            <g transform="translate(42, 46)">
+              <ellipse cx="0" cy="-21" rx="5" ry="12" fill="#f7b731" transform="rotate(0)" />
+              <ellipse cx="0" cy="-21" rx="5" ry="12" fill="#f7b731" transform="rotate(36)" />
+              <ellipse cx="0" cy="-21" rx="5" ry="12" fill="#f7b731" transform="rotate(72)" />
+              <ellipse cx="0" cy="-21" rx="5" ry="12" fill="#f7b731" transform="rotate(108)" />
+              <ellipse cx="0" cy="-21" rx="5" ry="12" fill="#f7b731" transform="rotate(144)" />
+              <ellipse cx="0" cy="-21" rx="5" ry="12" fill="#f7b731" transform="rotate(180)" />
+              <ellipse cx="0" cy="-21" rx="5" ry="12" fill="#f7b731" transform="rotate(216)" />
+              <ellipse cx="0" cy="-21" rx="5" ry="12" fill="#f7b731" transform="rotate(252)" />
+              <ellipse cx="0" cy="-21" rx="5" ry="12" fill="#f7b731" transform="rotate(288)" />
+              <ellipse cx="0" cy="-21" rx="5" ry="12" fill="#f7b731" transform="rotate(324)" />
+              <circle cx="0" cy="0" r="11" fill="#522a0e" stroke="#e08900" stroke-width="1.5" />
+            </g>
+            <g transform="translate(78, 56)">
+              <circle cx="0" cy="0" r="16" fill="#d91f50" />
+              <circle cx="-5" cy="-2" r="10" fill="#f24c78" />
+              <circle cx="5" cy="-2" r="10" fill="#f24c78" />
+              <path d="M-8,-3 C-5,-12 6,-12 8,-3 C8,6 -7,7 -8,-3 Z" fill="#ff9bb4" />
+            </g>
+            <path d="M60 22s-6-4-7.2-7.8c-1-3.1 1.1-5.8 4-5.8 1.5 0 2.7.9 3.2 2 .5-1.1 1.7-2 3.2-2 2.9 0 5 2.7 4 5.8C66 18 60 22 60 22z" fill="#e63963" />
+          </svg>
+          <p class="blank-left-ornate-title">${escapeHtml(pageData.leftNote || "Happy Birthday")}</p>
+          <span class="blank-left-ornate-divider" aria-hidden="true"></span>
+          <span class="blank-left-ornate-sub">With all my warmth &amp; smiles</span>
+        `;
+        div.appendChild(card);
+      } else if (pageData.leftNote) {
         const p = document.createElement("p");
         p.className = "blank-left-note";
         p.textContent = pageData.leftNote;

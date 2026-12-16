@@ -48,7 +48,7 @@ window.BIRTHDAY_CONFIG = {
       photo: "assets/photos/photo2.jpg",
       caption: "Memory 02",
       writing:
-        "the girl who just asked to not block her view, the girl who does posses the capability to knock anyone out of their senses :)",
+        "the girl who just asked to not block her view, the girl who does possess the capability to knock anyone out of their senses :)",
       date: "",
     },
     {
@@ -78,6 +78,8 @@ window.BIRTHDAY_CONFIG = {
     },
     {
       blankLeft: true,
+      leftNote: "Happy Birthday",
+      leftOrnament: true,
       writing:
         "Bhalo thak.. fun kor.. enjoy your life.. ik you will achieve all the dreams you have seen.. My strong baccha.. you really deserve to be the happiest..\nI really hope you well..\nHappy birthday once again sonai ❤️ \nMaybe we will come across each other someday down the path.. but I am and will always there as your loudest cheerleader.. maybe the sound won't reach you.. but I am and will be always there... Have a great life ahead gubluu\nWishing you the happiest birthday of all pechi",
       date: "",
